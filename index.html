@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="나를 소개하는 포트폴리오 웹사이트">
+    <title>김원일 | 포트폴리오</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <nav class="navbar" aria-label="메인 메뉴">
+            <a href="#hero" class="logo">김원일</a>
+
+            <ul class="nav-menu">
+                <li><a href="#about">소개</a></li>
+                <li><a href="#skills">기술</a></li>
+                <li><a href="#projects">프로젝트</a></li>
+                <li><a href="#contact">문의</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button type="button" class="theme-toggle" aria-label="다크 모드 전환">🌙</button>
+                <button type="button" class="hamburger" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Hero: 첫인상 영역 -->
+        <section id="hero" class="hero">
+            <div class="container">
+                <p class="hero-greeting">안녕하세요!</p>
+                <h1 class="hero-title">저는 <span class="highlight">김원일</span>입니다.</h1>
+                <p class="hero-subtitle">부동산 개발과 스테이 사업을 이끄는 전문가입니다.</p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">프로젝트 보기</a>
+                    <a href="#contact" class="btn btn-secondary">문의하기</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About: 자기소개 -->
+        <section id="about" class="section about">
+            <div class="container">
+                <h2 class="section-title">About Me</h2>
+                <div class="about-content">
+                    <img src="images/profile.jpg" alt="김원일의 프로필 사진" class="profile-img">
+                    <div class="about-text">
+                        <p>안녕하세요, 부동산 개발과 스테이 사업을 하고 있는 김원일입니다. 27년간 부동산 시장에서 토지와 건물의 가치를 분석하고, 그 공간이 사람들에게 머물고 싶은 장소가
+                            되도록 기획해 왔습니다.</p>
+                        <p>최근에는 업무를 더 효율적으로 하고 제 일을 알리기 위해 웹 개발을 배우고 있습니다. 이 페이지는 HTML, CSS, JavaScript를 처음부터 익히며 직접 만든
+                            첫 번째 결과물입니다.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills: 전문 분야와 기술 스택 -->
+        <section id="skills" class="section skills">
+            <div class="container">
+                <h2 class="section-title">Skills</h2>
+
+                <h3 class="skills-subtitle">전문 분야</h3>
+                <ul class="skills-list">
+                    <li class="skill-item">부동산 개발 기획</li>
+                    <li class="skill-item">입지·시장 분석</li>
+                    <li class="skill-item">사업성 검토</li>
+                    <li class="skill-item">스테이(숙박) 사업 운영</li>
+                </ul>
+
+                <h3 class="skills-subtitle">학습 중인 기술</h3>
+                <ul class="skills-list">
+                    <li class="skill-item">HTML</li>
+                    <li class="skill-item">CSS</li>
+                    <li class="skill-item">JavaScript</li>
+                    <li class="skill-item">Git / GitHub</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Projects: GitHub API 연동 영역 -->
+        <section id="projects" class="section projects">
+            <div class="container">
+                <h2 class="section-title">Projects</h2>
+                <div id="projects-container" class="projects-container">
+                    <!-- 단계 7에서 JavaScript가 이 안에 로딩/카드/에러/빈 상태를 그려 넣습니다 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact: 문의 폼 -->
+        <section id="contact" class="section contact">
+            <div class="container">
+                <h2 class="section-title">Contact</h2>
+                <form id="contact-form" class="contact-form" novalidate>
+
+                    <div class="form-group">
+                        <label for="name">이름</label>
+                        <input type="text" id="name" name="name" autocomplete="name" placeholder="이름을 입력하세요">
+                        <p class="error-message" id="name-error"></p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">이메일</label>
+                        <input type="email" id="email" name="email" autocomplete="email"
+                            placeholder="example@email.com">
+                        <p class="error-message" id="email-error"></p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">메시지</label>
+                        <textarea id="message" name="message" rows="5" placeholder="문의 내용을 입력하세요"></textarea>
+                        <p class="error-message" id="message-error"></p>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">보내기</button>
+                    <p class="form-success" id="form-success"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p>&copy; 2026 김원일. All rights reserved.</p>
+            <ul class="social-links">
+                <li><a href="https://github.com/kwi041172-coder" target="_blank" rel="noopener noreferrer">GitHub</a>
+                </li>
+
+            </ul>
+        </div>
+    </footer>
+
+    <button type="button" class="scroll-top" id="scroll-top" aria-label="맨 위로 이동">↑</button>
+</body>
+
+</html>

@@ -1,0 +1,683 @@
+/* ===== 1. CSS 변수: 색상, 글꼴, 간격 ===== */
+:root {
+    /* 색상 */
+    --color-primary: #2f4f3e;
+    --color-primary-dark: #223a2d;
+    --color-accent: #b7794b;
+    --color-bg: #f7f3ec;
+    --color-bg-alt: #efe8da;
+    --color-surface: #ffffff;
+    --color-text: #2b2b2b;
+    --color-text-muted: #6b6b63;
+    --color-border: #e4ddd0;
+    --color-error: #c0392b;
+    --color-on-primary: #ffffff;
+    --color-on-accent: #ffffff;
+    --color-footer-bg: #2f4f3e;
+    --color-footer-text: #f1ece2;
+    --color-focus-ring: rgba(47, 79, 62, 0.2);
+
+    /* 글꼴 */
+    --font-body: "Noto Sans KR", sans-serif;
+    --font-heading: "Noto Serif KR", serif;
+
+    /* 간격 */
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 1.5rem;
+    --space-lg: 2rem;
+    --space-xl: 4rem;
+
+    /* 모양 */
+    --radius: 12px;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.14);
+    --transition: 0.3s ease;
+}
+
+/* ===== 다크 모드 변수 (:root 바로 아래에 위치해야 합니다) ===== */
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    --color-primary: #7fb08f;
+    --color-primary-dark: #9cc7a9;
+    --color-accent: #d9a574;
+    --color-bg: #1a1d1b;
+    --color-bg-alt: #212522;
+    --color-surface: #2a2e2b;
+    --color-text: #ecebe6;
+    --color-text-muted: #a9aaa2;
+    --color-border: #3b403c;
+    --color-error: #ff8a7a;
+
+    --color-on-primary: #12211a;
+    --color-on-accent: #1a1d1b;
+    --color-footer-bg: #111412;
+    --color-footer-text: #cfcfc6;
+    --color-focus-ring: rgba(127, 176, 143, 0.35);
+
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    --shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.55);
+}
+
+/* ===== 2. 기본 설정 ===== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-body);
+    line-height: 1.7;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-heading);
+    line-height: 1.3;
+    margin: 0 0 var(--space-sm);
+}
+
+p {
+    margin: 0 0 var(--space-sm);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* ===== 3. 공통: 컨테이너, 섹션, 버튼 ===== */
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 var(--space-md);
+}
+
+.section {
+    padding: var(--space-xl) 0;
+}
+
+.section-title {
+    font-size: 1.75rem;
+    color: var(--color-primary);
+    text-align: center;
+    margin-bottom: var(--space-lg);
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 3px;
+    background-color: var(--color-accent);
+    margin: var(--space-xs) auto 0;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border: 2px solid transparent;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform var(--transition),
+        box-shadow var(--transition),
+        background-color var(--transition),
+        color var(--transition);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-dark);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+}
+
+/* ===== 4. Hero ===== */
+.hero {
+    padding: 6rem 0 5rem;
+    text-align: center;
+    background: linear-gradient(180deg, var(--color-bg-alt) 0%, var(--color-bg) 100%);
+}
+
+.hero-greeting {
+    color: var(--color-accent);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+}
+
+.hero-title {
+    font-size: 2rem;
+}
+
+.highlight {
+    color: var(--color-primary);
+}
+
+.hero-subtitle {
+    font-size: 1.1rem;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-lg);
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-sm);
+}
+
+/* ===== 5. About ===== */
+.about-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-lg);
+}
+
+.profile-img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid var(--color-surface);
+    box-shadow: var(--shadow);
+}
+
+.about-text {
+    max-width: 640px;
+}
+
+/* ===== 6. Skills ===== */
+.skills {
+    background-color: var(--color-bg-alt);
+}
+
+.skills-subtitle {
+    font-size: 1.1rem;
+    text-align: center;
+    color: var(--color-text-muted);
+    margin: var(--space-md) 0 var(--space-sm);
+}
+
+.skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-xs);
+}
+
+.skill-item {
+    padding: 0.4rem 1rem;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    font-size: 0.95rem;
+    transition: background-color var(--transition),
+        color var(--transition),
+        border-color var(--transition);
+}
+
+.skill-item:hover {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    border-color: var(--color-primary);
+}
+
+/* ===== 7. Projects 카드 (단계 7에서 JS가 만들 카드의 모양) ===== */
+.project-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--space-md);
+    box-shadow: var(--shadow);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+}
+
+/* ===== 8. Contact 폼 ===== */
+.contact {
+    background-color: var(--color-bg-alt);
+}
+
+.contact-form {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: var(--space-lg);
+    background-color: var(--color-surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.form-group {
+    margin-bottom: var(--space-md);
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: var(--space-xs);
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-focus-ring);
+}
+
+.error-message {
+    min-height: 1.2em;
+    margin: 0.25rem 0 0;
+    font-size: 0.875rem;
+    color: var(--color-error);
+}
+
+.form-success {
+    margin-top: var(--space-sm);
+    color: var(--color-primary);
+    font-weight: 500;
+}
+
+/* ===== 9. 푸터, 스크롤 탑 버튼 ===== */
+.site-footer {
+    padding: var(--space-md) 0;
+    background-color: var(--color-footer-bg);
+    color: var(--color-footer-text);
+    text-align: center;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xs);
+}
+
+.footer-content p {
+    margin: 0;
+}
+
+.social-links {
+    display: flex;
+    gap: var(--space-md);
+}
+
+.social-links a:hover {
+    text-decoration: underline;
+}
+
+.scroll-top {
+    position: fixed;
+    right: var(--space-md);
+    bottom: var(--space-md);
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+    font-size: 1.25rem;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: transform var(--transition);
+}
+
+.scroll-top:hover {
+    transform: translateY(-3px);
+}
+
+/* ===== 10. 헤더와 네비게이션 (모바일 기본) ===== */
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    background-color: transparent;
+    transition: background-color var(--transition), box-shadow var(--transition);
+}
+
+/* 단계 4에서 JS가 스크롤 60px 이상일 때 이 클래스를 붙입니다 */
+.site-header.scrolled {
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow);
+}
+
+.navbar {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0.75rem var(--space-md);
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+}
+
+.theme-toggle,
+.hamburger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    font-size: 1.1rem;
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color var(--transition), transform var(--transition);
+}
+
+.theme-toggle:hover,
+.hamburger:hover {
+    background-color: var(--color-bg-alt);
+    transform: translateY(-2px);
+}
+
+/* 모바일: 메뉴는 기본 숨김, active 클래스가 붙으면 표시 */
+.nav-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    box-shadow: var(--shadow);
+}
+
+.nav-menu.active {
+    display: block;
+}
+
+.nav-menu a {
+    display: block;
+    padding: 0.9rem var(--space-md);
+    transition: background-color var(--transition), color var(--transition);
+}
+
+.nav-menu a:hover {
+    background-color: var(--color-bg-alt);
+    color: var(--color-primary);
+}
+
+/* 고정 헤더에 섹션 제목이 가려지지 않도록 이동 위치 보정 */
+main section {
+    scroll-margin-top: 70px;
+}
+
+/* ===== 11. Projects 카드 Grid ===== */
+.projects-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-md);
+}
+
+/* 로딩/에러/빈 상태 메시지는 격자 전체 폭을 차지 (단계 7에서 사용) */
+.projects-status {
+    grid-column: 1 / -1;
+    padding: var(--space-lg) 0;
+    text-align: center;
+    color: var(--color-text-muted);
+}
+
+/* ===== 12. 태블릿: 768px 이상 ===== */
+@media (min-width: 768px) {
+
+    /* 햄버거 버튼 숨기고, 메뉴를 가로로 표시 */
+    .hamburger {
+        display: none;
+    }
+
+    .nav-menu,
+    .nav-menu.active {
+        display: flex;
+        position: static;
+        width: auto;
+        margin-left: auto;
+        margin-right: var(--space-md);
+        background-color: transparent;
+        border-top: none;
+        box-shadow: none;
+    }
+
+    .nav-menu a {
+        padding: 0.5rem 0.9rem;
+        border-radius: 8px;
+    }
+
+    /* 글자 크기 */
+    .hero-title {
+        font-size: 3rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.25rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+    /* About: 사진 왼쪽, 글 오른쪽으로 가로 배치 */
+    .about-content {
+        flex-direction: row;
+        gap: var(--space-xl);
+    }
+
+    .profile-img {
+        width: 240px;
+        height: 240px;
+        flex-shrink: 0;
+    }
+
+    /* 푸터: 저작권 왼쪽, 링크 오른쪽 */
+    .footer-content {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
+
+/* ===== 13. 데스크톱: 1024px 이상 ===== */
+@media (min-width: 1024px) {
+    .section {
+        padding: 6rem 0;
+    }
+
+    .hero {
+        padding: 9rem 0 7rem;
+    }
+
+    .hero-title {
+        font-size: 3.5rem;
+    }
+
+    .about-text {
+        font-size: 1.05rem;
+    }
+
+    .projects-container {
+        gap: var(--space-lg);
+    }
+}
+
+/* ===== 14. 스크롤 탑 버튼 표시/숨김 (단계 4) ===== */
+.scroll-top {
+    opacity: 0;
+    visibility: hidden;
+    transition: transform var(--transition),
+        opacity var(--transition),
+        visibility var(--transition);
+}
+
+.scroll-top.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ===== 15. 스크롤 애니메이션 (단계 6) ===== */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* 움직임을 줄여달라고 설정한 사용자에게는 애니메이션 없이 바로 표시 */
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* ===== 16. 폼 에러 상태 (단계 6) ===== */
+.form-group input.error,
+.form-group textarea.error {
+    border-color: var(--color-error);
+}
+
+/* ===== 17. Projects 상태 UI와 카드 내용 (단계 7) ===== */
+.spinner {
+    width: 40px;
+    height: 40px;
+    margin: 0 auto var(--space-sm);
+    border: 4px solid var(--color-border);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.status-detail {
+    font-size: 0.9rem;
+}
+
+.projects-status .btn {
+    margin-top: var(--space-sm);
+}
+
+.project-name {
+    font-size: 1.1rem;
+    margin-bottom: var(--space-xs);
+}
+
+.project-name a {
+    color: var(--color-primary);
+}
+
+.project-name a:hover {
+    text-decoration: underline;
+}
+
+.project-desc {
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+}
+
+.project-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
+    margin: var(--space-sm) 0;
+    font-size: 0.9rem;
+}
+
+.project-lang {
+    padding: 0.15rem 0.7rem;
+    background-color: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+}
+
+.project-updated {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+}
