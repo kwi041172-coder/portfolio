@@ -681,3 +681,24 @@ main section {
     font-size: 0.85rem;
     color: var(--color-text-muted);
 }
+
+/* ===== 18. Hero 타이핑 효과 (보너스) ===== */
+.typing-char {
+    opacity: 0;
+}
+
+.typing-char.visible {
+    opacity: 1;
+}
+
+/* 방금 나온 글자 오른쪽에 깜빡이는 커서 */
+.typing-char.is-last {
+    box-shadow: 2px 0 0 0 var(--color-accent);
+    animation: caret-blink 0.8s step-end infinite;
+}
+
+@keyframes caret-blink {
+    50% {
+        box-shadow: 2px 0 0 0 transparent;
+    }
+}

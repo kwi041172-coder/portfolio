@@ -303,3 +303,42 @@ const fetchRepos = async () => {
 
 // 페이지가 열리면 바로 시작
 fetchRepos();
+
+/* ===== 9. Hero 타이핑 효과 (보너스) ===== */
+const typingTarget = document.querySelector('.hero-subtitle');
+const TYPING_SPEED = 70;          // 한 글자가 나타나는 간격(ms)
+const TYPING_START_DELAY = 600;   // 첫 글자가 나오기 전 대기 시간(ms)
+
+// 운영체제에서 "동작 줄이기"를 켠 사용자는 효과 없이 바로 보여줌
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const startTyping = () => {
+    const text = typingTarget.textContent.trim();
+
+    // 1) 글자마다 <span>으로 감싸서 투명하게 깔아 둠 (자리는 먼저 차지)
+    typingTarget.innerHTML = [...text]
+        .map((char) => `<span class="typing-char">${escapeHtml(char)}</span>`)
+        .join('');
+
+    const chars = typingTarget.querySelectorAll('.typing-char');
+    let index = 0;   // 상태: 지금까지 나온 글자 수
+
+    // 2) 글자를 하나씩 나타내고, 다음 글자를 예약
+    const typeNextChar = () => {
+        if (index > 0) {
+            chars[index - 1].classList.remove('is-last');
+        }
+        chars[index].classList.add('visible', 'is-last');
+        index += 1;
+
+        if (index < chars.length) {
+            setTimeout(typeNextChar, TYPING_SPEED);
+        }
+    };
+
+    setTimeout(typeNextChar, TYPING_START_DELAY);
+};
+
+if (typingTarget && !prefersReducedMotion) {
+    startTyping();
+}
